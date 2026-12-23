@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishpray — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #EFE3D3;
+      --card: #F8F0E6;
+      --ink: #3A2618;
+      --red-light: #F4B6B0;
+      --red-mid: #E8837C;
+      --red-label: #A33235;
+      --lavender: #B9A6E3;
+      --link: #5B449C;
+
+      --font-heading: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --wheel-size: clamp(320px, min(42vw, 56vh), 540px);
+      --edge-x: clamp(24px, 3.5vw, 48px);
+      --edge-y: clamp(22px, 3vh, 36px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100dvh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: var(--edge-y) var(--edge-x);
+      background-color: var(--bg);
+    }
+
+    /* Top-left brand mark */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      z-index: 3;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Middle stage: mid-left half wheel + right card area */
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: calc(var(--wheel-size) * 0.5 + 16px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 64px);
+      min-height: 0;
+    }
+
+    /* Mid-left half wheel film reel (Step 3) */
+    .wheel-anchor {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .reel {
+      --reel-angle: 38.571deg;
+      --wheel-orient: 0deg;
+      --btn-orbit: calc(var(--wheel-size) * 0.305);
+      --btn-size: clamp(34px, calc(var(--wheel-size) * 0.102), 52px);
+      position: fixed;
+      left: calc(var(--wheel-size) * -0.5);
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--wheel-size);
+      height: var(--wheel-size);
+      border-radius: 50%;
+      background-color: var(--ink);
+      box-shadow:
+        18px 22px 34px rgba(58, 38, 24, 0.38),
+        6px 8px 0 rgba(58, 38, 24, 0.22);
+      z-index: 2;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .reel-rotor,
+    .reel-buttons-rotor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      transform: rotate(calc(var(--reel-angle) + var(--wheel-orient)));
+    }
+
+    .reel-rotor {
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .reel-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Fixed-light 3D inner recess shadow inside the raised dark brown rim */
+    .reel-recess-shadow {
+      position: absolute;
+      inset: 7.6%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow:
+        inset 10px 12px 24px rgba(58, 38, 24, 0.46),
+        inset -5px -6px 14px rgba(58, 38, 24, 0.24),
+        inset 2px 3px 6px rgba(24, 14, 8, 0.38);
+    }
+
+    /* Raised dark brown hub in the center */
+    .reel-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34.4%;
+      height: 34.4%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: var(--ink);
+      border: 3px solid #24160C;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow:
+        8px 10px 20px rgba(58, 38, 24, 0.52),
+        3px 4px 0 rgba(24, 14, 8, 0.36),
+        inset 3px 3px 6px rgba(248, 240, 230, 0.14),
+        inset -6px -7px 14px rgba(20, 12, 6, 0.65);
+    }
+
+    .reel-hub::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 2px dashed rgba(239, 227, 211, 0.28);
+    }
+
+    .reel-hub::after {
+      content: "";
+      position: absolute;
+      inset: 34%;
+      border-radius: 50%;
+      background-color: #26180E;
+      border: 2px solid rgba(239, 227, 211, 0.22);
+      box-shadow: inset 2px 3px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .reel-buttons-rotor {
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .reel-btn-slot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform:
+        rotate(var(--slot-angle))
+        translateX(var(--btn-orbit))
+        rotate(calc(-1 * (var(--reel-angle) + var(--wheel-orient) + var(--slot-angle))));
+    }
+
+    .reel-btn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--btn-size);
+      height: var(--btn-size);
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background-color: var(--card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: clamp(0.76rem, calc(var(--wheel-size) * 0.028), 0.96rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 5px 0 var(--ink),
+        4px 9px 14px rgba(58, 38, 24, 0.34),
+        inset 0 2px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(58, 38, 24, 0.14);
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 140ms ease;
+    }
+
+    .reel-btn.is-active {
+      background-color: var(--lavender);
+      box-shadow:
+        0 5px 0 var(--ink),
+        4px 9px 14px rgba(58, 38, 24, 0.38),
+        inset 0 2px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -2px 4px rgba(58, 38, 24, 0.18);
+    }
+
+    .reel-btn:hover {
+      transform: translate(-50%, calc(-50% - 4px));
+      box-shadow:
+        0 8px 0 var(--ink),
+        6px 14px 18px rgba(58, 38, 24, 0.38),
+        inset 0 2px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -2px 4px rgba(58, 38, 24, 0.14);
+    }
+
+    .reel-btn:active {
+      transform: translate(-50%, calc(-50% + 4px));
+      box-shadow:
+        0 1px 0 var(--ink),
+        1px 3px 6px rgba(58, 38, 24, 0.28),
+        inset 0 3px 5px rgba(58, 38, 24, 0.24);
+    }
+
+    .reel-btn:focus-visible {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Right large card area */
+    .card-area {
+      grid-column: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-width: 0;
+      z-index: 1;
+    }
+
+    .card-deck {
+      width: min(760px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      position: relative;
+    }
+
+    .card {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      min-height: clamp(390px, 56vh, 530px);
+      max-height: min(580px, calc(100dvh - 148px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink) var(--card);
+      background-color: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 12px 12px 0 var(--lavender);
+      padding: clamp(24px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transform-origin: left center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(-52%) scale(0.74);
+      z-index: 0;
+      will-change: transform, opacity;
+    }
+
+    .card:focus-visible {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .card.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .card.is-entering {
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+      animation: cardSpringOut 540ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+    }
+
+    .card.is-exiting {
+      visibility: visible;
+      pointer-events: none;
+      z-index: 1;
+      animation: cardGoIn 360ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
+    }
+
+    @keyframes cardSpringOut {
+      0% {
+        opacity: 0;
+        transform: translateX(-54%) scale(0.72);
+      }
+      54% {
+        opacity: 1;
+        transform: translateX(8px) scale(1.012);
+      }
+      78% {
+        opacity: 1;
+        transform: translateX(-4px) scale(0.996);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes cardGoIn {
+      0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      75% {
+        opacity: 0.24;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-52%) scale(0.72);
+      }
+    }
+
+    .card__eyebrow {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red-label);
+    }
+
+    .card__title {
+      margin: 8px 0 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 3vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .card__body {
+      margin: 16px 0 0;
+      font-size: clamp(0.88rem, 1vw, 0.98rem);
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 60ch;
+    }
+
+    /* Card 01 facts grid */
+    .facts-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fact-box {
+      background-color: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .fact-box__label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red-label);
+    }
+
+    .fact-box__value {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Card 02 & 04 structured sections */
+    .section-group {
+      margin-top: 18px;
+    }
+
+    .section-label {
+      margin: 0 0 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red-label);
+    }
+
+    .achievement-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .achievement-item {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .achievement-item__mark {
+      margin-top: 4px;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--ink);
+      background-color: var(--red-light);
+      border-radius: 3px;
+    }
+
+    .achievement-item:nth-child(even) .achievement-item__mark {
+      background-color: var(--red-mid);
+    }
+
+    .achievement-item--placeholder {
+      border: 1.5px dashed var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background-color: var(--bg);
+    }
+
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background-color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .profile-chip:hover {
+      background-color: var(--red-light);
+      color: var(--ink);
+    }
+
+    .profile-chip:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .profile-chip--placeholder {
+      border-style: dashed;
+      color: var(--ink);
+    }
+
+    /* Card 03 project entries */
+    .project-list {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .project-entry {
+      background-color: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .project-entry--placeholder {
+      border-style: dashed;
+      border-width: 1.5px;
+      padding: 12px 16px;
+    }
+
+    .project-entry__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-entry__name {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .project-entry__badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background-color: var(--red-light);
+      color: var(--ink);
+    }
+
+    .project-entry__desc {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .project-entry__meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background-color: var(--card);
+      color: var(--ink);
+    }
+
+    .pill--accent {
+      background-color: var(--red-light);
+    }
+
+    .pill--placeholder {
+      border-style: dashed;
+      background-color: var(--bg);
+    }
+
+    .card-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--link);
+      padding-bottom: 1px;
+    }
+
+    .card-link:hover {
+      border-bottom-width: 2.5px;
+    }
+
+    .card-link:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Card 04 story & languages */
+    .story-stack {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-block {
+      background-color: var(--bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .story-block__text {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .lang-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card__footer {
+      padding-top: 16px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--red-label);
+      flex-shrink: 0;
+    }
+
+    /* Bottom-right three social links */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 3;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 32px);
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--link);
+      padding-bottom: 2px;
+    }
+
+    .social-link:hover {
+      border-bottom-width: 2.5px;
+    }
+
+    .social-link:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    .social-link--placeholder {
+      border-bottom-style: dashed;
+      cursor: default;
+    }
+
+    /* Phone portrait polish: smaller bottom reel + scrollable readable card */
+    @media (max-width: 767px) and (min-height: 541px) {
+      .page {
+        --edge-x: 16px;
+        --edge-y: 14px;
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .top-bar {
+        flex-shrink: 0;
+      }
+
+      .stage {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .card-area {
+        order: 1;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 0 8px 8px 0;
+      }
+
+      .card-deck {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+      }
+
+      .card {
+        min-height: 0;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 16px;
+        box-shadow: 8px 8px 0 var(--lavender);
+        padding: 20px 18px;
+        transform-origin: center bottom;
+        transform: translateY(44%) scale(0.8);
+      }
+
+      .card.is-active {
+        transform: translateY(0) scale(1);
+      }
+
+      .card.is-entering {
+        animation: cardSpringOutMobile 500ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+      }
+
+      .card.is-exiting {
+        animation: cardGoInMobile 340ms cubic-bezier(0.4, 0, 0.85, 0.35) forwards;
+      }
+
+      .wheel-anchor {
+        order: 2;
+        width: auto;
+        margin-inline: calc(-1 * var(--edge-x));
+        --wheel-size: clamp(248px, 74vw, 310px);
+        height: calc(var(--wheel-size) * 0.53 + 14px);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow: hidden;
+        padding-top: 14px;
+        border-bottom: 2px solid var(--ink);
+        flex-shrink: 0;
+      }
+
+      .reel {
+        --wheel-orient: -90deg;
+        --btn-orbit: calc(var(--wheel-size) * 0.308);
+        --btn-size: clamp(32px, calc(var(--wheel-size) * 0.112), 44px);
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        flex-shrink: 0;
+        box-shadow:
+          0 -6px 18px rgba(58, 38, 24, 0.28),
+          6px 0 16px rgba(58, 38, 24, 0.22);
+      }
+
+      .bottom-bar {
+        flex-shrink: 0;
+      }
+
+      .social-links {
+        gap: 16px;
+      }
+
+      .social-link {
+        font-size: 0.82rem;
+      }
+    }
+
+    @keyframes cardSpringOutMobile {
+      0% {
+        opacity: 0;
+        transform: translateY(44%) scale(0.8);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.01);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(3px) scale(0.996);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardGoInMobile {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      75% {
+        opacity: 0.24;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(44%) scale(0.8);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .facts-grid {
+        margin-top: 14px;
+        gap: 8px;
+      }
+
+      .fact-box {
+        padding: 9px 11px;
+      }
+
+      .fact-box__value {
+        font-size: 0.8rem;
+      }
+
+      .lang-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card__title {
+        font-size: clamp(1.45rem, 6.2vw, 1.95rem);
+      }
+
+      .card__body {
+        margin-top: 10px;
+        font-size: 0.84rem;
+        line-height: 1.55;
+      }
+    }
+
+    /* Short landscape phone / compact desktop window support */
+    @media (max-height: 540px) {
+      .page {
+        --edge-x: 20px;
+        --edge-y: 12px;
+        --wheel-size: clamp(220px, 58vh, 300px);
+      }
+
+      .card {
+        min-height: 0;
+        max-height: calc(100dvh - 108px);
+        box-shadow: 7px 7px 0 var(--lavender);
+        padding: 16px 20px;
+        gap: 12px;
+      }
+    }
+
+    /* Respect reduced motion everywhere */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      .card.is-entering,
+      .card.is-exiting {
+        animation: none !important;
+      }
+
+      .reel-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="top-bar">
+      <a class="brand" href="#top">Nishpray</a>
+    </header>
+
+    <main class="stage">
+      <div class="wheel-anchor">
+        <nav class="reel" aria-label="Portfolio sections">
+          <div class="reel-rotor" aria-hidden="true">
+            <svg class="reel-svg" viewBox="0 0 500 500" width="500" height="500">
+              <!-- Outer dark brown rim -->
+              <circle cx="250" cy="250" r="249" fill="#3A2618" />
+              <circle cx="250" cy="250" r="246" fill="none" stroke="#533824" stroke-width="2" />
+              <!-- Dashed ring on rim -->
+              <circle
+                cx="250"
+                cy="250"
+                r="231"
+                fill="none"
+                stroke="#EFE3D3"
+                stroke-width="3.5"
+                pathLength="128"
+                stroke-dasharray="1.1 0.9"
+              />
+              <!-- Inner rim lip bordering the segments -->
+              <circle cx="250" cy="250" r="213" fill="none" stroke="#24160C" stroke-width="3" />
+              <!-- 14 alternating light red segments -->
+              <g stroke="#3A2618" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M 302.37 184.33 L 382.18 84.25 A 212 212 0 0 1 441.01 158.02 L 325.68 213.55 A 84 84 0 0 0 302.37 184.33 Z" fill="#F4B6B0" />
+                <path d="M 325.68 213.55 L 441.01 158.02 A 212 212 0 0 1 462.00 250.00 L 334.00 250.00 A 84 84 0 0 0 325.68 213.55 Z" fill="#E8837C" />
+                <path d="M 334.00 250.00 L 462.00 250.00 A 212 212 0 0 1 441.01 341.98 L 325.68 286.45 A 84 84 0 0 0 334.00 250.00 Z" fill="#F4B6B0" />
+                <path d="M 325.68 286.45 L 441.01 341.98 A 212 212 0 0 1 382.18 415.75 L 302.37 315.67 A 84 84 0 0 0 325.68 286.45 Z" fill="#E8837C" />
+                <path d="M 302.37 315.67 L 382.18 415.75 A 212 212 0 0 1 297.17 456.68 L 268.69 331.89 A 84 84 0 0 0 302.37 315.67 Z" fill="#F4B6B0" />
+                <path d="M 268.69 331.89 L 297.17 456.68 A 212 212 0 0 1 202.83 456.68 L 231.31 331.89 A 84 84 0 0 0 268.69 331.89 Z" fill="#E8837C" />
+                <path d="M 231.31 331.89 L 202.83 456.68 A 212 212 0 0 1 117.82 415.75 L 197.63 315.67 A 84 84 0 0 0 231.31 331.89 Z" fill="#F4B6B0" />
+                <path d="M 197.63 315.67 L 117.82 415.75 A 212 212 0 0 1 58.99 341.98 L 174.32 286.45 A 84 84 0 0 0 197.63 315.67 Z" fill="#E8837C" />
+                <path d="M 174.32 286.45 L 58.99 341.98 A 212 212 0 0 1 38.00 250.00 L 166.00 250.00 A 84 84 0 0 0 174.32 286.45 Z" fill="#F4B6B0" />
+                <path d="M 166.00 250.00 L 38.00 250.00 A 212 212 0 0 1 58.99 158.02 L 174.32 213.55 A 84 84 0 0 0 166.00 250.00 Z" fill="#E8837C" />
+                <path d="M 174.32 213.55 L 58.99 158.02 A 212 212 0 0 1 117.82 84.25 L 197.63 184.33 A 84 84 0 0 0 174.32 213.55 Z" fill="#F4B6B0" />
+                <path d="M 197.63 184.33 L 117.82 84.25 A 212 212 0 0 1 202.83 43.32 L 231.31 168.11 A 84 84 0 0 0 197.63 184.33 Z" fill="#E8837C" />
+                <path d="M 231.31 168.11 L 202.83 43.32 A 212 212 0 0 1 297.17 43.32 L 268.69 168.11 A 84 84 0 0 0 231.31 168.11 Z" fill="#F4B6B0" />
+                <path d="M 268.69 168.11 L 297.17 43.32 A 212 212 0 0 1 382.18 84.25 L 302.37 184.33 A 84 84 0 0 0 268.69 168.11 Z" fill="#E8837C" />
+              </g>
+            </svg>
+          </div>
+          <div class="reel-recess-shadow" aria-hidden="true"></div>
+          <div class="reel-hub" aria-hidden="true"></div>
+          <div class="reel-buttons-rotor">
+            <div class="reel-btn-slot" style="--slot-angle: -38.571deg;">
+              <button type="button" class="reel-btn is-active" data-index="0" aria-current="step" aria-label="Section 01">01</button>
+            </div>
+            <div class="reel-btn-slot" style="--slot-angle: -12.857deg;">
+              <button type="button" class="reel-btn" data-index="1" aria-label="Section 02">02</button>
+            </div>
+            <div class="reel-btn-slot" style="--slot-angle: 12.857deg;">
+              <button type="button" class="reel-btn" data-index="2" aria-label="Section 03">03</button>
+            </div>
+            <div class="reel-btn-slot" style="--slot-angle: 38.571deg;">
+              <button type="button" class="reel-btn" data-index="3" aria-label="Section 04">04</button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <section class="card-area" aria-label="Portfolio sections">
+        <p class="sr-only" aria-live="polite" id="section-status"></p>
+        <div class="card-deck">
+          <!-- 01 Portfolio Nishpray Singh -->
+          <article class="card is-active" data-card="0" aria-hidden="false">
+            <div>
+              <p class="card__eyebrow">01 / Portfolio · Nishpray Singh</p>
+              <h1 class="card__title">Nishpray Singh Thakur</h1>
+              <p class="card__body">
+                Born and raised in Bhilai, Chhattisgarh, and currently based in
+                Bengaluru, I've always had a genuine curiosity for coding and
+                building software from the ground up. Right now, I'm focused on
+                creating practical projects, growing my technical depth, and
+                becoming a better version of myself every day.
+              </p>
+
+              <div class="facts-grid">
+                <div class="fact-box">
+                  <span class="fact-box__label">Hometown</span>
+                  <span class="fact-box__value">Bhilai, Chhattisgarh</span>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-box__label">Currently In</span>
+                  <span class="fact-box__value">Bengaluru</span>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-box__label">Campus</span>
+                  <span class="fact-box__value">Newton School of Technology</span>
+                </div>
+                <div class="fact-box">
+                  <span class="fact-box__label">Focus</span>
+                  <span class="fact-box__value">Building projects &amp; daily growth</span>
+                </div>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span>Scroll, swipe, use arrows, or click 01–04</span>
+              <span>01 / 04</span>
+            </div>
+          </article>
+
+          <!-- 02 What I've achieved -->
+          <article class="card" data-card="1" aria-hidden="true">
+            <div>
+              <p class="card__eyebrow">02 / Achievements &amp; Coding Profiles</p>
+              <h2 class="card__title">What I've achieved</h2>
+
+              <div class="section-group">
+                <p class="section-label">Milestones</p>
+                <ul class="achievement-list">
+                  <li class="achievement-item">
+                    <span class="achievement-item__mark" aria-hidden="true"></span>
+                    <span>
+                      Qualified through the <strong>NSAT</strong> coding entrance
+                      assessment to join Newton School of Technology, Bengaluru.
+                    </span>
+                  </li>
+                  <li class="achievement-item">
+                    <span class="achievement-item__mark" aria-hidden="true"></span>
+                    <span>
+                      Built and shipped real software projects since arriving at
+                      NST—including <strong>Koma</strong>, a native macOS manga
+                      and comic reader.
+                    </span>
+                  </li>
+                  <li class="achievement-item achievement-item--placeholder">
+                    <span class="achievement-item__mark" aria-hidden="true"></span>
+                    <span>
+                      [Additional achievements — hackathons, certifications, or awards]
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="section-group">
+                <p class="section-label">Coding Profiles</p>
+                <div class="profile-row">
+                  <a
+                    class="profile-chip"
+                    href="https://codeforces.com/profile/nishpraysingh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Codeforces · nishpraysingh ↗</a>
+                  <span class="profile-chip profile-chip--placeholder">
+                    [Additional coding profile URL]
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span>Verified milestones &amp; profiles</span>
+              <span>02 / 04</span>
+            </div>
+          </article>
+
+          <!-- 03 Projects I've done -->
+          <article class="card" data-card="2" aria-hidden="true">
+            <div>
+              <p class="card__eyebrow">03 / Selected Work</p>
+              <h2 class="card__title">Projects I've done</h2>
+
+              <div class="project-list">
+                <div class="project-entry">
+                  <div class="project-entry__head">
+                    <h3 class="project-entry__name">Koma</h3>
+                    <span class="project-entry__badge">macOS 14+ Native App</span>
+                  </div>
+                  <p class="project-entry__desc">
+                    A native, local-first macOS manga and comic reader inspired
+                    by Mihon. Supports PDF, CBZ/ZIP, and image-folder imports;
+                    single-page, double-page, and vertical reading modes
+                    (LTR/RTL) with bookmarks; MangaDex browsing and offline
+                    downloads; manual AniList tracking; and portable ZIP backups.
+                  </p>
+                  <div class="project-entry__meta">
+                    <div class="pill-row">
+                      <span class="pill pill--accent">Swift</span>
+                      <span class="pill">SwiftUI</span>
+                      <span class="pill">AppKit</span>
+                      <span class="pill">PDFKit</span>
+                    </div>
+                    <a
+                      class="card-link"
+                      href="https://github.com/Nishpraysingh/koma"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >GitHub Repo ↗</a>
+                  </div>
+                </div>
+
+                <div class="project-entry project-entry--placeholder">
+                  <div class="project-entry__head">
+                    <h3 class="project-entry__name">[Project 2 Name]</h3>
+                    <span class="pill pill--placeholder">[Tools]</span>
+                  </div>
+                  <p class="project-entry__desc">
+                    [Add another project description and link whenever ready.]
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span>Built &amp; shipped</span>
+              <span>03 / 04</span>
+            </div>
+          </article>
+
+          <!-- 04 How I got to NST -->
+          <article class="card" data-card="3" aria-hidden="true">
+            <div>
+              <p class="card__eyebrow">04 / School, Story &amp; Languages</p>
+              <h2 class="card__title">How I got to NST</h2>
+
+              <div class="story-stack">
+                <div class="story-block">
+                  <span class="section-label">School Experience</span>
+                  <p class="story-block__text">
+                    Completed all of my schooling at
+                    <strong>Delhi Public School, Bhilai</strong>, taking
+                    <strong>PCM with Computer Science</strong> in Classes 11 and
+                    12 alongside JEE preparation.
+                  </p>
+                </div>
+
+                <div class="story-block">
+                  <span class="section-label">Path to NST</span>
+                  <p class="story-block__text">
+                    Having already learned how to write code in
+                    <strong>Python</strong>, I cleared the
+                    <strong>NSAT</strong> coding entrance exam to join
+                    <strong>Newton School of Technology (Bengaluru campus)</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="lang-grid">
+                <div>
+                  <p class="section-label">Languages I Code In</p>
+                  <div class="pill-row">
+                    <span class="pill pill--accent">Python</span>
+                    <span class="pill">MySQL</span>
+                    <span class="pill">HTML</span>
+                    <span class="pill">CSS</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="section-label">Languages I Speak</p>
+                  <div class="pill-row">
+                    <span class="pill pill--placeholder">[Spoken languages]</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card__footer">
+              <span>Bhilai → Bengaluru</span>
+              <span>04 / 04</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <nav class="social-links" aria-label="Social links">
+        <a
+          class="social-link"
+          href="https://github.com/Nishpraysingh"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub</a>
+        <span
+          class="social-link social-link--placeholder"
+          title="Placeholder — Instagram URL not yet provided"
+        >[Instagram URL]</span>
+        <a
+          class="social-link"
+          href="https://www.linkedin.com/in/nishpray-singh-thakur-8a8865422/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const SLOT_ANGLES = [-38.571, -12.857, 12.857, 38.571];
+      const TOTAL_CARDS = 4;
+
+      const brandLink = document.querySelector(".brand");
+      const reel = document.querySelector(".reel");
+      const buttons = Array.from(document.querySelectorAll(".reel-btn"));
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const sectionStatus = document.getElementById("section-status");
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const SECTION_TITLES = [
+        "01 of 04: Portfolio Nishpray Singh",
+        "02 of 04: What I've achieved",
+        "03 of 04: Projects I've done",
+        "04 of 04: How I got to NST"
+      ];
+
+      let activeIndex = 0;
+      let currentAngle = -SLOT_ANGLES[0];
+      let targetAngle = -SLOT_ANGLES[0];
+      let angleVelocity = 0;
+      let rafId = null;
+      let lastFrameTime = 0;
+      let cardExitCleanupTimer = null;
+
+      // Trackpad & scroll gate state
+      const WHEEL_THRESHOLD = 24;
+      const GESTURE_COOLDOWN_MS = 480;
+      const QUIET_GAP_MS = 160;
+      let wheelAccum = 0;
+      let lastWheelEventTime = 0;
+      let lastTriggerTime = 0;
+      let lastAbsDelta = 0;
+      let wheelLocked = false;
+      let quietTimer = null;
+
+      // Touch swipe state
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartScrollTop = 0;
+      let touchScrollCard = null;
+      let touchActive = false;
+
+      function syncCardFocusability() {
+        cards.forEach((card, idx) => {
+          const isCurrent = idx === activeIndex;
+          card.inert = !isCurrent;
+          if (isCurrent && card.scrollHeight > card.clientHeight + 2) {
+            card.setAttribute("tabindex", "0");
+          } else {
+            card.removeAttribute("tabindex");
+          }
+        });
+      }
+
+      syncCardFocusability();
+      window.addEventListener("resize", syncCardFocusability);
+
+      function setReelAngle(deg) {
+        reel.style.setProperty("--reel-angle", `${deg.toFixed(3)}deg`);
+      }
+
+      function tickReelSpring(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.032);
+        lastFrameTime = now;
+
+        const stiffness = 220;
+        const damping = 22;
+        const displacement = currentAngle - targetAngle;
+        const accel = -stiffness * displacement - damping * angleVelocity;
+
+        angleVelocity += accel * dt;
+        currentAngle += angleVelocity * dt;
+
+        if (Math.abs(targetAngle - currentAngle) < 0.03 && Math.abs(angleVelocity) < 0.05) {
+          currentAngle = targetAngle;
+          angleVelocity = 0;
+          setReelAngle(currentAngle);
+          rafId = null;
+          return;
+        }
+
+        setReelAngle(currentAngle);
+        rafId = requestAnimationFrame(tickReelSpring);
+      }
+
+      function animateReelTo(nextIndex) {
+        targetAngle = -SLOT_ANGLES[nextIndex];
+
+        if (reducedMotionQuery.matches) {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          currentAngle = targetAngle;
+          angleVelocity = 0;
+          setReelAngle(currentAngle);
+          return;
+        }
+
+        if (rafId === null) {
+          lastFrameTime = performance.now();
+          rafId = requestAnimationFrame(tickReelSpring);
+        }
+      }
+
+      function updateButtons(nextIndex) {
+        buttons.forEach((btn, idx) => {
+          const isCurrent = idx === nextIndex;
+          btn.classList.toggle("is-active", isCurrent);
+          if (isCurrent) {
+            btn.setAttribute("aria-current", "step");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function goToCard(nextIndex) {
+        if (nextIndex < 0 || nextIndex >= TOTAL_CARDS || nextIndex === activeIndex) {
+          return false;
+        }
+
+        const prevCard = cards[activeIndex];
+        const nextCard = cards[nextIndex];
+
+        clearTimeout(cardExitCleanupTimer);
+        cards.forEach((card) => {
+          card.classList.remove("is-entering", "is-exiting", "is-active");
+          card.setAttribute("aria-hidden", "true");
+        });
+
+        activeIndex = nextIndex;
+        updateButtons(nextIndex);
+        animateReelTo(nextIndex);
+        nextCard.scrollTop = 0;
+
+        if (sectionStatus) {
+          sectionStatus.textContent = SECTION_TITLES[nextIndex] || "";
+        }
+
+        if (reducedMotionQuery.matches) {
+          nextCard.classList.add("is-active");
+          nextCard.setAttribute("aria-hidden", "false");
+          syncCardFocusability();
+          return true;
+        }
+
+        // Restart CSS animations cleanly even during rapid switches
+        void nextCard.offsetWidth;
+        prevCard.classList.add("is-exiting");
+        nextCard.classList.add("is-active", "is-entering");
+        nextCard.setAttribute("aria-hidden", "false");
+        syncCardFocusability();
+
+        cardExitCleanupTimer = setTimeout(() => {
+          prevCard.classList.remove("is-exiting");
+          nextCard.classList.remove("is-entering");
+        }, 620);
+
+        return true;
+      }
+
+      function stepCard(delta) {
+        return goToCard(activeIndex + delta);
+      }
+
+      // Clean animation classes immediately when animations complete
+      cards.forEach((card) => {
+        card.addEventListener("animationend", (event) => {
+          if (event.animationName === "cardGoIn" || event.animationName === "cardGoInMobile") {
+            card.classList.remove("is-exiting");
+          } else if (
+            event.animationName === "cardSpringOut" ||
+            event.animationName === "cardSpringOutMobile"
+          ) {
+            card.classList.remove("is-entering");
+          }
+        });
+      });
+
+      if (brandLink) {
+        brandLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          goToCard(0);
+        });
+      }
+
+      // Numbered reel buttons 01-04
+      buttons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          goToCard(idx);
+        });
+      });
+
+      // Arrow keys, Home/End, and number shortcuts 1-4
+      window.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) {
+          return;
+        }
+        const tag = event.target && event.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+          return;
+        }
+
+        let moved = false;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          event.preventDefault();
+          moved = stepCard(1);
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          moved = stepCard(-1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          moved = goToCard(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          moved = goToCard(TOTAL_CARDS - 1);
+        } else if (event.key >= "1" && event.key <= "4") {
+          event.preventDefault();
+          moved = goToCard(Number(event.key) - 1);
+        }
+
+        if (moved && reel.contains(document.activeElement)) {
+          buttons[activeIndex].focus({ preventScroll: true });
+        }
+      });
+
+      // Mouse wheel & trackpad gesture gating (prevents momentum skipping)
+      function scheduleQuietReset() {
+        clearTimeout(quietTimer);
+        quietTimer = setTimeout(() => {
+          wheelLocked = false;
+          wheelAccum = 0;
+          lastAbsDelta = 0;
+        }, QUIET_GAP_MS);
+      }
+
+      function canCardConsumeScroll(target, deltaY) {
+        const card = target instanceof Element ? target.closest(".card.is-active") : null;
+        if (!card || card.scrollHeight <= card.clientHeight + 1) {
+          return false;
+        }
+        if (deltaY > 0) {
+          return card.scrollTop + card.clientHeight < card.scrollHeight - 1;
+        }
+        if (deltaY < 0) {
+          return card.scrollTop > 1;
+        }
+        return false;
+      }
+
+      window.addEventListener(
+        "wheel",
+        (event) => {
+          // Allow browser zoom (Ctrl+wheel / pinch) untouched
+          if (event.ctrlKey) {
+            return;
+          }
+
+          const now = performance.now();
+          let rawDelta =
+            Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+
+          if (event.deltaMode === 1) {
+            rawDelta *= 32;
+          } else if (event.deltaMode === 2) {
+            rawDelta *= window.innerHeight;
+          }
+
+          if (
+            Math.abs(event.deltaY) >= Math.abs(event.deltaX) &&
+            canCardConsumeScroll(event.target, rawDelta)
+          ) {
+            return;
+          }
+
+          event.preventDefault();
+
+          const absDelta = Math.abs(rawDelta);
+          if (absDelta === 0) {
+            return;
+          }
+
+          scheduleQuietReset();
+
+          if (now - lastWheelEventTime > QUIET_GAP_MS) {
+            wheelAccum = 0;
+          }
+          lastWheelEventTime = now;
+
+          if (wheelLocked) {
+            // Only unlock early on a strong deliberate new flick after cooldown
+            const cooldownElapsed = now - lastTriggerTime >= GESTURE_COOLDOWN_MS;
+            const isSharpNewSpike = absDelta > lastAbsDelta * 2 + 12 && absDelta >= 28;
+            if (!(cooldownElapsed && isSharpNewSpike)) {
+              lastAbsDelta = absDelta;
+              return;
+            }
+            wheelLocked = false;
+            wheelAccum = 0;
+          }
+
+          wheelAccum += rawDelta;
+          lastAbsDelta = absDelta;
+
+          if (Math.abs(wheelAccum) >= WHEEL_THRESHOLD) {
+            const direction = wheelAccum > 0 ? 1 : -1;
+            wheelLocked = true;
+            lastTriggerTime = now;
+            wheelAccum = 0;
+            stepCard(direction);
+          }
+        },
+        { passive: false }
+      );
+
+      // Touch swipe navigation (respects internal card scrolling on phones)
+      window.addEventListener(
+        "touchstart",
+        (event) => {
+          if (event.touches.length !== 1) {
+            touchActive = false;
+            touchScrollCard = null;
+            return;
+          }
+          touchActive = true;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+
+          const rawTarget =
+            event.target instanceof Element
+              ? event.target
+              : event.touches[0].target instanceof Element
+                ? event.touches[0].target
+                : null;
+          const card = rawTarget ? rawTarget.closest(".card.is-active") : null;
+          if (card && card.scrollHeight > card.clientHeight + 2) {
+            touchScrollCard = card;
+            touchStartScrollTop = card.scrollTop;
+          } else {
+            touchScrollCard = null;
+            touchStartScrollTop = 0;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "touchend",
+        (event) => {
+          if (!touchActive || event.changedTouches.length === 0) {
+            return;
+          }
+          touchActive = false;
+
+          const now = performance.now();
+          if (now - lastTriggerTime < GESTURE_COOLDOWN_MS) {
+            touchScrollCard = null;
+            return;
+          }
+
+          const dx = event.changedTouches[0].clientX - touchStartX;
+          const dy = event.changedTouches[0].clientY - touchStartY;
+          const absDx = Math.abs(dx);
+          const absDy = Math.abs(dy);
+
+          // Horizontal swipe switches cards even inside scrollable cards
+          if (absDx > absDy * 1.25 && absDx >= 48) {
+            touchScrollCard = null;
+            lastTriggerTime = now;
+            stepCard(dx < 0 ? 1 : -1);
+            return;
+          }
+
+          // Vertical swipe: allow scrollable card content to scroll first
+          if (touchScrollCard) {
+            const scrolledInside =
+              Math.abs(touchScrollCard.scrollTop - touchStartScrollTop) > 2;
+            const atTop = touchStartScrollTop <= 2;
+            const atBottom =
+              touchStartScrollTop + touchScrollCard.clientHeight >=
+              touchScrollCard.scrollHeight - 2;
+            touchScrollCard = null;
+
+            if (scrolledInside) {
+              return;
+            }
+            if ((dy < 0 && !atBottom) || (dy > 0 && !atTop)) {
+              return;
+            }
+            if (absDy < 56) {
+              return;
+            }
+          } else if (absDy < 44) {
+            return;
+          }
+
+          lastTriggerTime = now;
+          stepCard(dy < 0 ? 1 : -1);
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+</body>
+</html>
